@@ -1,27 +1,27 @@
-# Predviđanje prosečne mesečne neto plate u gradu na osnovu cena proizvoda i usluga
+# Predviđanje prodajne cene kuće u okrugu King County na osnovu karakteristika kuće i lokacije
 
-Projekat 1 iz predmeta Mašinsko učenje. Problem regresije: na osnovu prosečnih cena 53 proizvoda i usluge (restorani, namirnice, prevoz, komunalije, sport, vrtić i škola, odeća, stanovanje) i kamatne stope za stambeni kredit procenjuje se prosečna mesečna neto plata u gradu (USD).
+Projekat 1 iz predmeta Mašinsko učenje. Problem regresije: na osnovu karakteristika kuće (stambena površina, površina placa, broj soba i kupatila, ocena kvaliteta gradnje, stanje, pogled, godina izgradnje i renoviranja) i njene lokacije (poštanski broj, geografske koordinate) procenjuje se prodajna cena kuće (USD) u okrugu King County (Sijetl i okolina).
 
 ## Skup podataka
 
-- **Global Cost of Living** (Kaggle): https://www.kaggle.com/datasets/mvieira101/global-cost-of-living
-- Izvor podataka: [Numbeo](https://www.numbeo.com/cost-of-living/)
-- Fajl: `data/cost-of-living.csv` – 4874 grada, 58 kolona (`city`, `country`, `x1`–`x55`, `data_quality`)
-- Ciljna promenljiva: `x54` – prosečna mesečna neto plata posle poreza (USD)
+- **Seattle House Sales Prices** (Kaggle): https://www.kaggle.com/datasets/sameersmahajan/seattle-house-sales-prices
+- Izvor podataka: javne evidencije okruga King County (prodaje nekretnina i podaci procenitelja okruga)
+- Fajl: `data/house_sales.csv` – 21613 prodaja kuća (maj 2014 – maj 2015), 21 kolona (`id`, `date`, `price` i 18 karakteristika kuće i lokacije)
+- Ciljna promenljiva: `price` – prodajna cena kuće (USD)
 
 ## Struktura repozitorijuma
 
 ```
 ├── Projekat1.ipynb      glavna sveska
 ├── data/
-│   └── cost-of-living.csv
+│   └── house_sales.csv
 ├── requirements.txt
 └── README.md
 ```
 
 ## Pokretanje
 
-Potreban je Python 3.10.
+Potreban je Python 3.10 ili noviji (sveska je testirana na Python 3.13).
 
 ```bash
 python -m venv .venv
@@ -31,4 +31,4 @@ pip install -r requirements.txt
 jupyter notebook Projekat1.ipynb
 ```
 
-Sveska se pokreće redom (*Kernel → Restart & Run All*). Seme slučajnosti je fiksno (`RANDOM_STATE = 42`), pa ponovno pokretanje daje iste rezultate.
+Sveska se pokreće redom (*Kernel → Restart & Run All*). Seme slučajnosti je fiksno (`RANDOM_STATE = 42`), a test skup se izdvaja po datumu prodaje, pa ponovno pokretanje daje iste rezultate.
