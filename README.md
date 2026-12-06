@@ -21,7 +21,7 @@ Projekat 1 iz predmeta Mašinsko učenje. Problem regresije: na osnovu karakteri
 
 ## Pokretanje
 
-Potreban je Python 3.10 ili noviji (sveska je testirana na Python 3.13).
+Potreban je Python 3.10 ili noviji (sveska je testirana na Python 3.10.11).
 
 ```bash
 python -m venv .venv
