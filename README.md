@@ -31,4 +31,6 @@ pip install -r requirements.txt
 jupyter notebook Projekat1.ipynb
 ```
 
-Sveska se pokreće redom (*Kernel → Restart & Run All*). Seme slučajnosti je fiksno (`RANDOM_STATE = 42`), a test skup se izdvaja po datumu prodaje, pa ponovno pokretanje daje iste rezultate.
+Sveska se pokreće redom (*Kernel → Restart & Run All*). Seme slučajnosti je fiksno (`RANDOM_STATE = 42`), a test skup se izdvaja po datumu prodaje, pa ponovno pokretanje daje iste rezultate (osim izmerenih vremena obučavanja).
+
+Izvršavanje cele sveske traje oko 5 i po sati na laptopu sa 16 GB RAM-a. Najduže traju podešavanje hiperparametara, ocena stacking ansambla na 25 validacionih podela i permutaciona važnost atributa. Broj paralelnih procesa određuje konstanta `N_JOBS = 4` u odeljku o glavnoj metrici: svaki proces drži svoju kopiju podataka i modela, pa na računaru sa manje memorije treba smanjiti `N_JOBS`, a sa više memorije i procesorskih jezgara može se povećati.
